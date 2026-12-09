@@ -26442,3 +26442,74 @@ e depois (PBIX novo reaberto): tabelas (linhas e SHA-256 do conteúdo), medidas
   `Por Hora.png` (de 03/11, anteriores ao menu atual) ficaram como estavam.
 - Cópias antes desta etapa: `paineis-backup-2026-12-09b\pbip-antes\COI\` e
   `paineis-backup-2026-12-09b\layouts-antes\COI\`.
+
+## 87. 2026-12-09 (2ª) — Limpar filtro original restaurado; COI vira referência do menu e do Limpar filtros dos painéis FAIA/FARC
+
+Etapa só visual. O pedido da §86 tinha sido entendido ao contrário: o COI não
+devia copiar o link dos painéis FAIA/FARC; os painéis FAIA/FARC é que deviam
+copiar o **botão original do COI**. A §86.1 foi desfeita. Nada mudou em SQL,
+Power Query, regras, medidas, relações ou dados; a documentação centralizada da
+§86.2 foi mantida.
+
+### 87.1. O que mudou no COI
+
+- **Limpar filtro original de volta**, igual ao PBIX publicado: pílula branca
+  113 × 31, borda `#DCDCDC`, raio 16, ícone de borracha e *Limpar filtro*
+  (DIN Medium 12, `#3A3A3A`), à direita do divisor dentro do cartão Mês/Ano.
+  Área clicável em x 1140, y 83, 113 × 30, com a mesma ação de antes (o
+  indicador de cada página).
+- Figma (página COI): no componente `COI/Filtro Mês-Ano` (`24:355`), pílula
+  (`24:349`) e divisor (`24:348`) voltaram a ficar visíveis e o link
+  (`128:1083`) saiu. O cartão continua em x 846, y 66, 421 × 65; a pílula fica
+  em x 1139, y 83 na página, como no original.
+- Power BI: os cinco fundos (Visão Geral, Movimentação, Por Membro, Por Tipo,
+  Satisfação) e os cinco botões Limpar filtro foram copiados do estado
+  publicado (`paineis-backup-2026-12-09b\pbip-antes\COI\`). Comparação de
+  arquivos: o relatório ficou igual ao publicado, exceto `localSettings`; no
+  modelo, só `Documentação COI` difere (o CSS centralizado da §86.2).
+- **Menu superior do COI sem mudança.**
+
+### 87.2. O COI como referência
+
+- Novo componente no Figma `COI/Botão Limpar filtro` (`134:993`), cópia fiel da
+  pílula, com o texto como propriedade (`Rótulo`). A Virtual TI, a Decision e o
+  Protect4 usam instâncias dele, com o texto *Limpar filtros* (no plural, porque
+  têm vários filtros) e **as ações de cada painel**: só a aparência foi copiada.
+  Nenhum indicador do COI foi levado a outro painel.
+- O menu superior dos três painéis passou a usar as instâncias de
+  `COI/Navegação/Botão` com as regras do COI (altura 32, `y` 20, espaço 6, raio
+  16, DIN Medium 12, largura = rótulo + ícone + 30, fim em x 1270, ativo
+  `#25247B` com texto branco, inativo branco com borda `#DCDCDC`), com os nomes
+  de página de cada painel.
+- `powerbi/powerbi-query.md`: a aparência do Limpar filtro descreve de novo a
+  pílula original e registra que ela e o menu são a referência dos painéis
+  FAIA/FARC.
+
+### 87.3. Verificação
+
+Fotografia completa do modelo do PBIX novo reaberto comparada com a do PBIX da
+§86 (`painel-coi-atualizado-2026-12-09.pbix`): **66 de 66 itens iguais**
+(tabelas, medidas, consultas, colunas calculadas e relações; os dados não foram
+atualizados). Telas conferidas no Power BI Desktop: as sete páginas com o menu
+de sempre e, nas cinco com filtro, a pílula Limpar filtro ao lado da
+segmentação Mês/Ano, nos padrões de antes (Todos os meses na Visão Geral e Por
+Tipo; Último mês completo nas demais).
+
+Limitação: os botões não foram clicados. No Power BI Desktop a ação de um botão
+pede Ctrl+clique, e o acionamento por UI Automation (sem mouse e teclado) só o
+seleciona. A ação foi conferida na configuração (`visual.json` igual ao
+publicado), não executada.
+
+### 87.4. Arquivos
+
+- Repositório: `powerbi/powerbi-query.md`.
+- PBIX novo (não versionado):
+  `C:\Users\X04758606161\Documents\FAIA FARC\Painéis\COI\painel-coi-atualizado-2026-12-09-v2.pbix`.
+  Os PBIX anteriores não foram alterados.
+- `Painéis\COI\Assets\Layouts\`: Visão Geral, Movimentação, Por Membro, Por
+  Tipo e Satisfação voltaram aos fundos publicados (com a pílula).
+- Projeto de trabalho: `pbix-trabalho-2026-12-09\COI\pbip\`. Cópias antes desta
+  etapa: `paineis-backup-2026-12-09c\pbip-antes\COI\` e
+  `paineis-backup-2026-12-09c\layouts-antes\COI\`. O projeto externo
+  `FAIA FARC\painel\painel-coi.pbip` não foi tocado.
+- Nada publicado no Power BI Service nem trocado no SharePoint.

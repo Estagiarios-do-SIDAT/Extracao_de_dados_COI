@@ -409,17 +409,25 @@ DIN Medium 12; a largura de cada item é o rótulo (e o ícone, em Início) + 28
 menu termina em x 1270 em todas as páginas. O componente-base do botão
 (`COI/Navegação/Botão`) tem 67 × 32 fixos nos dois estados.
 
+Desde 2026-12-09 (2ª rodada) este menu é a **referência visual** do menu
+superior dos painéis Virtual TI, Decision e Protect4: as mesmas instâncias de
+`COI/Navegação/Botão`, com a mesma regra de largura, altura, espaço, `y` e fim em
+x 1270, e os nomes de página de cada painel. O menu do COI não mudou.
+
 ### Filtros e alternâncias
 
 - **Independentes.** Cada página tem a sua segmentação Mês/Ano, sem
   sincronização: o mês escolhido numa página não muda as outras.
-- **Aparência do Limpar filtro** (desde 2026-12-09): link com ícone de borracha
-  e o texto *Limpar filtro* (DIN Regular 11, `#3A3A3A`) no canto superior
-  direito da caixa Mês/Ano, na linha do rótulo — o mesmo padrão do *Limpar
-  filtros* dos painéis FAIA/FARC. Substituiu o botão em pílula e o divisor. A
-  caixa Mês/Ano e a segmentação não mudaram (cartão x 846, y 66, 421 × 65;
-  segmentação no mesmo lugar). A área clicável transparente fica em x 1177,
-  y 75,5, 80 × 15, com a mesma ação de antes (o indicador de cada página).
+- **Aparência do Limpar filtro** (original, restaurada em 2026-12-09, 2ª
+  rodada): pílula branca com borda `#DCDCDC` de 1 px, raio 16, 113 × 31, ícone
+  de borracha e o texto *Limpar filtro* (DIN Medium 12, `#3A3A3A`), à direita
+  de um divisor vertical dentro do cartão Mês/Ano (cartão x 846, y 66,
+  421 × 65). A área clicável transparente fica em x 1140, y 83, 113 × 30 (na
+  Visão Geral, 113,125 × 30,9375), com o indicador de cada página. Na 1ª rodada
+  de 2026-12-09 a pílula tinha virado um link; foi desfeito. **Este botão é a
+  referência visual** do *Limpar filtros* dos painéis Virtual TI, Decision e
+  Protect4 (componente `COI/Botão Limpar filtro` no Figma, cópia fiel da
+  pílula); lá só a aparência foi copiada, não a ação.
 - **Visão Geral e Por Tipo** — segmentação em lista suspensa com **Seleção única**
   sobre `Filtro Período[Período]`: **Todos os meses** (padrão) ou um mês. Não há
   seleção de vários meses. **Limpar filtro** é um indicador que volta a Todos os
