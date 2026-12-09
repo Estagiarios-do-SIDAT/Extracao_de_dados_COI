@@ -26363,3 +26363,82 @@ exibição, as ações dos botões, as medidas e o filtro ficaram como estavam.
   Registrados e 522 Encerrados). O `-v3` tem ZIP íntegro com `DataModel`,
   relatório igual ao do projeto externo em 131 arquivos e sete páginas, e abre em
   Por dia – Gráfico – Registrados.
+
+## 86. 2026-12-09 — Limpar filtro no padrão dos painéis FAIA/FARC e documentação centralizada
+
+Etapa só visual, a pedido, alinhando o COI aos painéis FAIA/FARC (Decision,
+Virtual TI, Protect4). Nada mudou em SQL, consultas do Power Query, regras,
+medidas, relações, indicadores ou dados. Nenhuma tabela de dados foi atualizada.
+
+### 86.1. Limpar filtro
+
+- Antes: botão em pílula (113 × 31) à direita da segmentação Mês/Ano, separado
+  por um divisor vertical. Diferente dos outros três painéis, que usam um link
+  "Limpar filtros" (ícone de borracha + texto) no canto superior direito do
+  cartão de filtros.
+- Agora: o mesmo link — ícone de borracha 12 px e o texto **Limpar filtro**
+  (DIN Regular 11, `#3A3A3A`; no singular, porque o COI tem um filtro só), no
+  canto superior direito da caixa Mês/Ano, na linha do rótulo "Mês/Ano". Pílula
+  e divisor saíram.
+- **Filtro de data intocado**: caixa Mês/Ano no mesmo lugar e tamanho
+  (x 846, y 66, 421 × 65; a largura foi fixada em 421 no componente para não
+  encolher sem a pílula), segmentação Mês/Ano com a mesma posição, tamanho,
+  seleção única e padrão (Todos os meses na Visão Geral e Por Tipo; Último mês
+  completo nas demais).
+- Figma (`vwvcSDSdcyjKSAKTcREl2w`, página COI): alterado só o componente
+  `COI/Filtro Mês-Ano` (`24:355`), que propaga para as cinco páginas com filtro.
+  Pílula e divisor ficaram ocultos no componente (não apagados); o link é o nó
+  `128:1083`. Nenhum outro quadro ou componente do COI mudou.
+- PNG 4x (5120×2880) reexportado das cinco páginas (Visão Geral, Movimentação de
+  Chamados, Por Membro, Por Tipo, Satisfação). Comparação pixel a pixel com os
+  fundos do PBIX publicado: a única área diferente é x 1124–1254, y 78–119 (a
+  pílula e o divisor trocados pelo link). Início e Documentação não foram
+  reexportados.
+- Power BI: os cinco fundos trocados (mesmo recurso, Alongar, transparência 0%)
+  e a área clicável transparente de cada **Limpar filtro** movida para cima do
+  link (x 1177, y 75,5, 80 × 15). A ação é a mesma de antes, o indicador de cada
+  página (volta a Todos os meses ou ao Último mês completo). Indicadores, menu e
+  demais botões sem mudança.
+
+### 86.2. Documentação centralizada
+
+O bloco externo de `powerbi/documentacao-powerbi-coi.html` passou de
+`max-width:900px` (encostado à esquerda) para `max-width:920px;margin:0 auto`
+(centralizado), o padrão da Virtual TI. Só essa declaração de CSS. No Power BI,
+trocado o mesmo texto na consulta `Documentação COI` (texto fixo no M) e
+atualizada **só essa tabela** (XMLA, 3 s). `powerbi/powerbi-query.md` registra
+a nova aparência do Limpar filtro e a documentação centralizada.
+
+### 86.3. Verificação dos dados
+
+Fotografia completa do modelo antes (PBIX publicado `Painéis\COI\painel-coi.pbix`)
+e depois (PBIX novo reaberto): tabelas (linhas e SHA-256 do conteúdo), medidas
+(valor e expressão), consultas, colunas calculadas e relações.
+
+| Item | Resultado |
+|---|---|
+| Itens comparados | 66 |
+| Iguais | 64 |
+| Diferentes | 2: consulta e tabela `Documentação COI`, só a troca do CSS |
+| Tabelas de dados | iguais: Chamados Registrados 29.545, Chamados Encerrados 4.558, Pesquisas de Satisfação 4.558, Movimentação Diária 245, por Hora 192, por Membro 1.270, Calendário 245, Filtro Período 490 |
+| Medidas (37) | iguais, entre elas Registrados 29.545, Encerrados 4.558, out/2026 3.818 e 522, Pesquisas solicitadas 2.878 e respondidas 2 |
+| Última atualização | igual: 04/11/2026 09:59 (os dados não foram atualizados) |
+| Consultas (12) e relações (9) | iguais, exceto `Documentação COI` |
+
+### 86.4. Arquivos
+
+- Repositório: `powerbi/documentacao-powerbi-coi.html` (1 linha) e
+  `powerbi/powerbi-query.md` (aparência do Limpar filtro; documentação centralizada).
+- Projeto de trabalho: o PBIX publicado foi aberto e salvo como projeto em
+  `pbix-trabalho-2026-12-09\COI\pbip\painel-coi.pbip`. O projeto externo
+  `FAIA FARC\painel\painel-coi.pbip` **não** foi usado nem alterado: ele difere
+  do PBIX publicado em 9 arquivos do relatório (8 visuais da Visão Geral e o
+  nome da página Movimentação), então o PBIX publicado foi tomado como fonte.
+- PBIX novo (não versionado):
+  `C:\Users\X04758606161\Documents\FAIA FARC\Painéis\COI\painel-coi-atualizado-2026-12-09.pbix`.
+  O `painel-coi.pbix` publicado não foi alterado (mesmo SHA-256 antes e depois).
+- `Painéis\COI\Assets\Layouts\`: atualizados Visão Geral, Por Membro, Por Tipo e
+  Satisfação; criado `Movimentação.png`. `Início.png`, `Documentação.png` e
+  `Por Hora.png` (de 03/11, anteriores ao menu atual) ficaram como estavam.
+- Cópias antes desta etapa: `paineis-backup-2026-12-09b\pbip-antes\COI\` e
+  `paineis-backup-2026-12-09b\layouts-antes\COI\`.

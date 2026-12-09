@@ -338,7 +338,7 @@ botões transparentes por cima, com a ação correspondente.
 | Por Membro | **Tabela** única: `Membro` × `Registrados por membro no mês` × `Encerrados por membro no mês` (rótulo **Encerrados**), com total, ordenada por Registrados; todas as contas com movimento no mês, inclusive Fora do grupo COI | um mês |
 | Por Tipo | **Gráficos**, empilhados e na largura toda: colunas agrupadas Ano › Mês/Ano × `Registrados por tipo` (em cima) e × `Encerrados por tipo` (embaixo), com legenda `Tipo de Chamado[Tipo]`; **Tabela**: Tipo × Registrados × Encerrados | todos os meses ou um mês |
 | Satisfação | cartão **Pesquisas respondidas** (`Pesquisas respondidas no mês`); tabela das **avaliações registradas**: `SDM`, `DataEncerramento`, `TipoChamado`, `PesquisaSolicitada`, `RespostaSatisfacao`, `DataPesquisa`, com filtros do visual `StatusSatisfacao = Com satisfação` e `Avaliação no mês exibido = 1`; mensagem quando o mês não tem avaliação | um mês |
-| Documentação | visual **HTML Content (lite)** com `Documentação COI[HTML]` | — |
+| Documentação | visual **HTML Content (lite)** com `Documentação COI[HTML]`; conteúdo centralizado no quadro (largura máxima 920 px, `margin: 0 auto`), o mesmo padrão dos painéis FAIA/FARC | — |
 
 ### Tabelas de chamados da Visão Geral
 
@@ -413,6 +413,13 @@ menu termina em x 1270 em todas as páginas. O componente-base do botão
 
 - **Independentes.** Cada página tem a sua segmentação Mês/Ano, sem
   sincronização: o mês escolhido numa página não muda as outras.
+- **Aparência do Limpar filtro** (desde 2026-12-09): link com ícone de borracha
+  e o texto *Limpar filtro* (DIN Regular 11, `#3A3A3A`) no canto superior
+  direito da caixa Mês/Ano, na linha do rótulo — o mesmo padrão do *Limpar
+  filtros* dos painéis FAIA/FARC. Substituiu o botão em pílula e o divisor. A
+  caixa Mês/Ano e a segmentação não mudaram (cartão x 846, y 66, 421 × 65;
+  segmentação no mesmo lugar). A área clicável transparente fica em x 1177,
+  y 75,5, 80 × 15, com a mesma ação de antes (o indicador de cada página).
 - **Visão Geral e Por Tipo** — segmentação em lista suspensa com **Seleção única**
   sobre `Filtro Período[Período]`: **Todos os meses** (padrão) ou um mês. Não há
   seleção de vários meses. **Limpar filtro** é um indicador que volta a Todos os
