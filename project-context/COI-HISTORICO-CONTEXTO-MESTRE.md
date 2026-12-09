@@ -26513,3 +26513,49 @@ publicado), não executada.
   `paineis-backup-2026-12-09c\layouts-antes\COI\`. O projeto externo
   `FAIA FARC\painel\painel-coi.pbip` não foi tocado.
 - Nada publicado no Power BI Service nem trocado no SharePoint.
+
+## 88. 2026-12-09 (3ª) — Limpar filtro 113 × 24, componente compartilhado com os painéis FAIA/FARC
+
+Etapa só visual. Nos painéis Virtual TI, Decision e Protect4 a pílula *Limpar
+filtros* foi levada para dentro do bloco Filtros, na linha do título; para
+caber, a altura caiu de 31 para 24. Para manter **as mesmas medidas e o mesmo
+estilo nos quatro painéis**, o COI passou a usar a mesma pílula. Nada mudou em
+SQL, Power Query, regras, medidas, relações, dados ou ações dos botões.
+
+### 88.1. O que mudou
+
+- Figma: componente `COI/Botão Limpar filtro` (`134:993`) agora com 113 × 24,
+  largura fixa, conteúdo centralizado, padding 4/9, espaço 5, ícone 12 × 12,
+  DIN Medium 12 (altura de linha 14), raio 12, borda 1 px `#DCDCDC`. No
+  componente `COI/Filtro Mês-Ano` (`24:355`) a cópia local da pílula (`24:349`)
+  foi trocada por uma instância (`138:810`) do componente compartilhado, com o
+  texto *Limpar filtro*. Mesmo lugar: à direita do divisor, dentro do cartão
+  Mês/Ano, centrada na altura (página x 1139, y 86,5). O cartão, a segmentação
+  e o menu superior não mudaram.
+- Power BI: os cinco fundos (Visão Geral, Movimentação, Por Membro, Por Tipo,
+  Satisfação) trocados pelos PNG novos e as cinco áreas clicáveis ajustadas
+  para x 1139, y 86,5, 113 × 24 (antes x 1140, y 83, 113 × 30; na Visão Geral
+  113,125 × 30,9375). Ações e indicadores intocados.
+- `powerbi/powerbi-query.md`: aparência do Limpar filtro atualizada.
+
+### 88.2. Verificação
+
+Sem atualização de dados. Fotografia do modelo comparada com a do PBIX da §87:
+**66 de 66 itens iguais**, tanto no projeto de trabalho quanto no PBIX novo
+reaberto. Telas conferidas no Power BI Desktop (Visão Geral, Movimentação, Por
+Membro, Por Tipo, Satisfação): pílula dentro do cartão Mês/Ano, sem
+sobreposição nem corte, padrões de sempre (Todos os meses na Visão Geral e Por
+Tipo; Último mês completo nas demais); as cinco telas do PBIX reaberto são
+idênticas, pixel a pixel, às do projeto. Os botões não foram clicados (ver
+§87.3); a ação foi conferida na configuração.
+
+### 88.3. Arquivos
+
+- Repositório: `powerbi/powerbi-query.md`.
+- PBIX novo (não versionado):
+  `C:\Users\X04758606161\Documents\FAIA FARC\Painéis\COI\painel-coi-atualizado-2026-12-09-v3.pbix`.
+  Os PBIX anteriores não foram alterados.
+- `Painéis\COI\Assets\Layouts\`: os cinco fundos novos.
+- Cópias antes desta etapa: `paineis-backup-2026-12-09d\pbip-antes\COI\` e
+  `paineis-backup-2026-12-09d\layouts-antes\COI\`.
+- Nada publicado no Power BI Service nem trocado no SharePoint.
