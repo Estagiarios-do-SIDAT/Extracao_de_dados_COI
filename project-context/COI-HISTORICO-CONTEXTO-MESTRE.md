@@ -26559,3 +26559,35 @@ idênticas, pixel a pixel, às do projeto. Os botões não foram clicados (ver
 - Cópias antes desta etapa: `paineis-backup-2026-12-09d\pbip-antes\COI\` e
   `paineis-backup-2026-12-09d\layouts-antes\COI\`.
 - Nada publicado no Power BI Service nem trocado no SharePoint.
+
+## 89. 2026-12-11 — Etapa 1: botão Limpar filtros com ícone de funil com X (COI mantém o texto)
+
+- **Figma** (arquivo original, sem arquivo paralelo): o componente
+  `COI/Botão Limpar filtro` (`134:993`) virou o conjunto de variantes
+  `Botão Limpar filtro` (`151:1119`): **Estilo=Com texto** (`134:993`, pílula
+  113 × 24 com o texto, usada só no COI) e **Estilo=Circular** (`151:1113`,
+  24 × 24, raio 12, fundo branco, borda `#DCDCDC` de 1 px, só o ícone, sem texto
+  visível), usada nos painéis Decision, Virtual TI, A2B e Protect4. O ícone de
+  borracha foi trocado por um **funil com X** 12 × 12, traço `#3A3A3A` (desenho do
+  ícone *filter-x* da biblioteca aberta Lucide, licença ISC).
+- **Fundos**: as páginas com o botão foram exportadas de novo do Figma em 4x
+  (5120 × 2880) para `Painéis\<painel>\Assets\Layouts\` e para o PBIP. A
+  diferença de pixels em relação ao fundo anterior ficou restrita à área do
+  botão em todas as páginas (nenhuma outra parte do layout mudou).
+- **Regras, consultas, medidas e filtros não mudaram.** Nada foi publicado no
+  Power BI Service nem trocado no SharePoint. PBIX/PBIP continuam fora do Git.
+- Cópias anteriores a esta etapa (fundos, recursos do PBIP e `visual.json` dos
+  botões): `paineis-backup-2026-12-11\etapa1-botao\`. Os PBIX anteriores não
+  foram alterados.
+- **COI** mantém a pílula com o texto *Limpar filtro*; só o ícone mudou. Tamanho,
+  posição (x 1139, y 86,5, 113 × 24) e a ação de cada página (indicadores)
+  continuam iguais: no PBIP mudaram apenas os fundos das cinco páginas com
+  filtro (Visão Geral, Movimentação, Por Membro, Por Tipo, Satisfação). O
+  layout `Por Hora.png` (sem quadro próprio no Figma, não usado no PBIP)
+  recebeu o mesmo ícone, recortado da exportação da Visão Geral.
+- `powerbi/powerbi-query.md`: aparência do Limpar filtro atualizada.
+- **Validação**: no Desktop, a área clicável da Visão Geral (x 1256, y 256,
+  103 × 21 com zoom de 90%) cobre a pílula desenhada; no PBIX salvo, os cinco
+  fundos novos; em relação à v3 mudaram só os cinco fundos e a página ativa ao
+  abrir no Desktop.
+- Novo PBIX: `Painéis\COI\painel-coi-atualizado-2026-12-11-v4.pbix`.

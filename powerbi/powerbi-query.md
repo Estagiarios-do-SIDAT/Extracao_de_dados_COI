@@ -418,19 +418,19 @@ x 1270, e os nomes de página de cada painel. O menu do COI não mudou.
 
 - **Independentes.** Cada página tem a sua segmentação Mês/Ano, sem
   sincronização: o mês escolhido numa página não muda as outras.
-- **Aparência do Limpar filtro** (desde 2026-12-09, 3ª rodada): pílula branca
-  com borda `#DCDCDC` de 1 px, raio 12, **113 × 24**, padding 4/9, ícone de
-  borracha 12 × 12 e o texto *Limpar filtro* (DIN Medium 12, altura de linha 14,
-  `#3A3A3A`), centralizados, à direita de um divisor vertical dentro do cartão
-  Mês/Ano (cartão x 846, y 66, 421 × 65), centrada na altura do cartão. É uma
-  instância do componente compartilhado `COI/Botão Limpar filtro` (`134:993`)
-  no Figma. A área clicável transparente fica em x 1139, y 86,5, 113 × 24, com
-  o indicador de cada página (ação sem mudança). Antes era 113 × 31, raio 16
-  (área x 1140, y 83, 113 × 30); a altura caiu para caber dentro do bloco
-  Filtros dos painéis FAIA/FARC, e o COI acompanha para as quatro pílulas
-  terem a mesma medida. **Este botão é a referência visual** do *Limpar
-  filtros* dos painéis Virtual TI, Decision e Protect4 (mesmo componente, com
-  as ações de cada painel); lá só a aparência foi copiada, não a ação.
+- **Aparência do Limpar filtro** (desde 2026-12-11): pílula branca com borda
+  `#DCDCDC` de 1 px, raio 12, **113 × 24**, padding 4/9, ícone de **funil com X**
+  12 × 12 (antes, borracha) e o texto *Limpar filtro* (DIN Medium 12, altura de
+  linha 14, `#3A3A3A`), centralizados, à direita de um divisor vertical dentro
+  do cartão Mês/Ano (cartão x 846, y 66, 421 × 65), centrada na altura do
+  cartão. No Figma é a variante **Estilo=Com texto** do conjunto
+  `Botão Limpar filtro` (`151:1119`; a variante mantém o id `134:993` do antigo
+  componente `COI/Botão Limpar filtro`). A área clicável transparente continua
+  em x 1139, y 86,5, 113 × 24, com o indicador de cada página (ação sem
+  mudança); só o fundo das páginas mudou. Os painéis Virtual TI, Decision, A2B
+  e Protect4 usam a variante **Estilo=Circular** (24 × 24, só o ícone, sem
+  texto), com as ações de cada painel. Histórico: 113 × 31, raio 16 até a 3ª
+  rodada de 2026-12-09; ícone de borracha até 2026-12-10.
 - **Visão Geral e Por Tipo** — segmentação em lista suspensa com **Seleção única**
   sobre `Filtro Período[Período]`: **Todos os meses** (padrão) ou um mês. Não há
   seleção de vários meses. **Limpar filtro** é um indicador que volta a Todos os
