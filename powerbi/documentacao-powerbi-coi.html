@@ -108,6 +108,7 @@ Sem aspas duplas neste arquivo: pode ser colado dentro de uma medida DAX. -->
 <li>Calculado a cada atualização: <b>fim</b> (exclusivo) no dia 1 do mês corrente, horário de Brasília; <b>início</b> tantos meses antes quantos indicar o parâmetro <b>QtdMesesCompletosCOI</b> (padrão <b>12</b>), mas nunca antes de <b>01/03/2026</b>. Em outubro de 2026, com 12 meses, o painel mostra de março a setembro de 2026; com 3, de julho a setembro.</li>
 <li>O parâmetro define <b>quantos meses o modelo carrega</b>; o filtro <b>Mês/Ano</b> de cada página escolhe <b>quais desses meses</b> se vê. Mudar o parâmetro exige atualizar os dados.</li>
 <li>Entram só <b>meses completos</b>: o mês em andamento aparece depois que termina.</li>
+<li>Desde a versão v5, as seis tabelas são carregadas em <b>partições mensais</b> (seção 11). O período é o mesmo.</li>
 <li>Março de 2026 é o mês em que o novo COI passou a usar o código de fornecedor atual, e entra inteiro. Antes dele, os encerramentos são do contrato antigo, que a regra não soma.</li>
 <li>Março é mês de transição: o grupo antigo ainda encerrou chamados até 24/03. Esses encerramentos são do contrato anterior e não entram; os Encerrados de março são os da fila COI.</li>
 </ul>
@@ -180,11 +181,20 @@ Sem aspas duplas neste arquivo: pode ser colado dentro de uma medida DAX. -->
 
 <h2 style='font-size:16px;color:#0b3d6b;border-bottom:1px solid #d0d7de;padding-bottom:4px'>10. Manutenção</h2>
 <p><b>Período carregado:</b> Página Inicial › <b>Transformar dados</b> › <b>Editar parâmetros</b> › <b>QtdMesesCompletosCOI</b> (inteiro positivo; padrão 12) › atualizar. No Serviço: configurações do modelo semântico › <b>Parâmetros</b>. Os seis textos SQL não precisam ser editados.</p>
-<p><b>Onde fica o SQL:</b> Página Inicial › <b>Transformar dados</b> › selecione a consulta › etapa <b>Sql</b>, com o arquivo de powerbi/ inteiro. A função <b>Executar consulta COI</b> valida o parâmetro, troca a linha <b>DECLARE @PBI_QuantidadeMeses int = 12;</b> pelo parâmetro SQL <b>@QtdMesesCompletosCOI</b> e executa o lote. Depois de editar: <b>Fechar e aplicar</b>, e aprove a <b>consulta nativa</b> quando o Power BI pedir.</p>
+<p><b>Onde fica o SQL:</b> Página Inicial › <b>Transformar dados</b> › selecione a consulta › etapa <b>Sql</b>, com o arquivo de powerbi/ inteiro. A função <b>Executar consulta COI</b> valida o parâmetro, troca a linha <b>DECLARE @PBI_QuantidadeMeses int = 12;</b> pelo parâmetro SQL <b>@QtdMesesCompletosCOI</b> e executa o lote. Ela também troca as duas linhas <b>@PBI_ParticaoInicio</b> e <b>@PBI_ParticaoFim</b> pelos limites da partição. Depois de editar: <b>Fechar e aplicar</b>, e aprove a <b>consulta nativa</b> quando o Power BI pedir.</p>
 <p><b>Conexão:</b> SQL Server (bdados-14r), banco <b>mdb</b>, modo <b>Importação</b>, por <b>Value.NativeQuery</b> com parâmetro SQL; o arquivo SQL inteiro, sem selecionar trecho.</p>
 <p><b>Grupo alvo de Encerrados:</b> todas as consultas usam <b>@COI_Novo</b> (fila COI). No diário, para consultar o grupo anterior, troque a atribuição:</p>
 <p style='font-family:Consolas,monospace;background:#f6f8fa;padding:8px 10px'>DECLARE @COI_GrupoAlvo varbinary(16) = @COI_Novo;&nbsp;&nbsp;&nbsp;-- padrão<br>DECLARE @COI_GrupoAlvo varbinary(16) = @COI_Antigo;&nbsp;-- grupo anterior</p>
 <p>Só a série Encerrados muda. Com o grupo anterior, ela fica vazia a partir de abril de 2026.</p>
+
+<h2 style='font-size:16px;color:#0b3d6b;border-bottom:1px solid #d0d7de;padding-bottom:4px'>11. Atualização incremental</h2>
+<ul style='margin-top:4px'>
+<li>Uma partição por mês, no horário de Brasília. O painel arquiva 12 meses e relê os 3 mais recentes. Encerrados e Satisfação particionam pelo encerramento, Registrados pela primeira entrada no COI, e diário, por hora e por membro pelo dia ou mês do evento.</li>
+<li>O SQL recebe os limites de cada partição como parâmetros (<b>RangeStart</b> e <b>RangeEnd</b>) e usa a interseção com o período. As regras de Registrados (entrada reconstruída sobre a vida inteira do chamado, automações, contas técnicas) e de Encerrados não mudaram.</li>
+<li>Para carregar mais de 12 meses, mude o parâmetro <b>QtdMesesCompletosCOI</b> e a política de atualização incremental para o mesmo número.</li>
+<li>No Serviço, agende com o fuso <b>(UTC-03:00) Brasília</b>.</li>
+<li>Partições com mais de 3 meses não são relidas. Reabertura, troca de grupo depois do encerramento, pesquisa respondida tarde ou exclusão num chamado antigo só aparecem depois de uma <b>atualização completa</b>, que deve ser feita todo mês depois do fechamento.</li>
+</ul>
 
 <p style='margin-top:16px;color:#57606a;font-size:12px'>Documentação completa e regras de cálculo ficam no repositório interno de manutenção do COI, usado apenas pela equipe responsável pelo relatório.</p>
 </div>

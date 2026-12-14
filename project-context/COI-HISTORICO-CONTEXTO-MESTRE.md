@@ -26591,3 +26591,35 @@ idênticas, pixel a pixel, às do projeto. Os botões não foram clicados (ver
   fundos novos; em relação à v3 mudaram só os cinco fundos e a página ativa ao
   abrir no Desktop.
 - Novo PBIX: `Painéis\COI\painel-coi-atualizado-2026-12-11-v4.pbix`.
+
+## 90. 2026-12-14 — atualização incremental nas seis consultas
+
+- **Partições.** Cada consulta de `powerbi/` recebe a partição mensal pelo seu
+  próprio eixo:
+  - Encerrados: encerramento;
+  - Satisfação: encerramento;
+  - Registrados: `DataRegistroCOI`;
+  - Diária: dia;
+  - por hora e por membro: mês.
+
+  Lê só a interseção com a janela de meses completos. Arquiva 12 meses e
+  atualiza 3.
+- **Regras mantidas.**
+  - Registrados continua usando a primeira entrada no COI pelo histórico
+    inteiro, as automações, as contas técnicas e o registro direto. "Aberto
+    antes do período" usa o início da janela, não o da partição.
+  - Encerrados mantém o eixo de encerramento.
+  - Continuam distintos registrador, responsável e autor.
+- **Validação.**
+  - HEAD = atual nas seis tabelas.
+  - A união das partições é igual à carga completa, sem grão duplicado.
+  - Totais iguais por dia, hora, tipo, membro, automação e satisfação.
+  - Desktop igual ao SQL nas seis tabelas.
+  - Medidas, relacionamentos e páginas iguais ao v4.
+- **Números** em `powerbi/powerbi-query.md`, seção 11.
+- **Reconciliação.** `tools/reconciliar_particoes.ps1`, testado em cinco tabelas.
+- **Novo PBIX:** `Painéis\COI\painel-coi-atualizado-2026-12-14-v5-incremental.pbix`.
+- **Registrados reconciliada (14/12/2026).** 03 a 10/2026 iguais. 11/2026
+  divergiu em 4 SDMs editados no SDM depois de o PBIX ser salvo (alteração real);
+  a próxima atualização corrige. Detalhe em `powerbi/powerbi-query.md`, seção 11.
+- **Versionamento.** Commit autorizado pelo usuário em 14/12/2026.
