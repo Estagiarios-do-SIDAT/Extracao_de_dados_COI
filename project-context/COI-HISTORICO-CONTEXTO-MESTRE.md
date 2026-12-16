@@ -26623,3 +26623,10 @@ idênticas, pixel a pixel, às do projeto. Os botões não foram clicados (ver
   divergiu em 4 SDMs editados no SDM depois de o PBIX ser salvo (alteração real);
   a próxima atualização corrige. Detalhe em `powerbi/powerbi-query.md`, seção 11.
 - **Versionamento.** Commit autorizado pelo usuário em 14/12/2026.
+
+## 91. 2026-12-15 — carga completa (sem atualização incremental)
+
+- **Incremental removido** das seis consultas: sem política, sem `RangeStart`/`RangeEnd`, sem as linhas `@PBI_Particao*`; uma partição por tabela. Texto anterior em `docs/historico/atualizacao-incremental-ate-2026-12-15.md`. O COI não usa calendário de feriados.
+- **Conferência local (Desktop, atualização convencional).** Seis tabelas iguais ao SQL executado à parte: Encerrados 5.093, Registrados 33.208, Diária 275, Por Hora 216, Por Membro 1.435, Satisfação 5.093 (diferenças só de forma: UUID binário e caixa de `Resumo`). PBIX reaberto: sem política.
+- **PBIX:** `Painéis/COI/painel-coi-carga-completa-sem-incremental-2026-12-15.pbix` (o anterior não foi alterado).
+- **Republicação no Service:** roteiro documentado; **não executada**.
