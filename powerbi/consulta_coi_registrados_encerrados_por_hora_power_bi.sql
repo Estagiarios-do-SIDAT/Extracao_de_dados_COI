@@ -141,25 +141,8 @@ DECLARE @Epoch datetime2(0) = '1970-01-01 00:00:00';
 DECLARE @InicioBR datetime2(0) = @PBI_InicioBR;   -- inclusivo
 DECLARE @FimBR    datetime2(0) = @PBI_FimBR;      -- EXCLUSIVO
 
--- [POWER BI] Atualizacao incremental. O Power BI executa esta consulta uma vez
--- por particao mensal; a funcao 'Executar consulta COI' do modelo troca as
--- duas linhas @PBI_Particao* abaixo por @RangeStart e @RangeEnd (parametros
--- RangeStart e RangeEnd, horario do Brasil, semiabertos). Fora do Power BI
--- ficam NULL e o periodo e exatamente a janela acima. Com particao, o periodo
--- e a intersecao da particao com a janela: particao fora da janela (mes
--- corrente, meses antes de @PBI_InicioMinimoBR) sai vazia. Os meses sao
--- inteiros nos dois lados, entao nenhum mes fica dividido entre particoes.
-DECLARE @PBI_ParticaoInicio datetime2(0) = NULL;
-DECLARE @PBI_ParticaoFim    datetime2(0) = NULL;
-DECLARE @JanelaInicioBR datetime2(0) = @InicioBR;   -- inicio da janela, sem particao
-IF @PBI_ParticaoInicio > @InicioBR SET @InicioBR = @PBI_ParticaoInicio;
-IF @PBI_ParticaoFim    < @FimBR SET @FimBR = @PBI_ParticaoFim;
-IF @FimBR < @InicioBR SET @InicioBR = @FimBR;   -- particao fora da janela: vazio, sem data alem de 2038 no epoch
-
 DECLARE @InicioEpoch int = DATEDIFF(SECOND, @Epoch, DATEADD(HOUR, @HorasBrasilParaUTC, @InicioBR));
 DECLARE @FimEpoch    int = DATEDIFF(SECOND, @Epoch, DATEADD(HOUR, @HorasBrasilParaUTC, @FimBR));
--- AbertoAntesDoPeriodo compara com o inicio da JANELA, nunca com o da particao.
-DECLARE @JanelaInicioEpoch int = DATEDIFF(SECOND, @Epoch, DATEADD(HOUR, @HorasBrasilParaUTC, @JanelaInicioBR));
 
 -- Identidade do COI por UUID. Usada SO no filtro de ENCERRADOS: a regra de
 -- Registrados NAO usa UUID, decide por nome historico.
@@ -1228,7 +1211,7 @@ SELECT
     CASE WHEN b.primeiro_destino_coi IS NULL THEN NULL
          ELSE DATEADD(HOUR, -@HorasBrasilParaUTC,
                       DATEADD(SECOND, b.primeiro_destino_coi, @Epoch)) END AS primeira_transf_coi_br,
-    CONVERT(bit, CASE WHEN b.open_date < @JanelaInicioEpoch THEN 1 ELSE 0 END) AS aberto_antes_periodo,
+    CONVERT(bit, CASE WHEN b.open_date < @InicioEpoch THEN 1 ELSE 0 END) AS aberto_antes_periodo,
     CONVERT(bit, CASE WHEN b.data_registro < b.open_date THEN 1 ELSE 0 END) AS anomalia_data
 INTO #Registrados
 FROM #RegBase AS b

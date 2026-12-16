@@ -161,21 +161,6 @@ Somente leitura. Batch unico, sem GO.
 DECLARE @DataInicio datetime2(0) = @PBI_InicioBR;   -- inclusivo
 DECLARE @DataFim    datetime2(0) = @PBI_FimBR;      -- EXCLUSIVO
 
--- [POWER BI] Atualizacao incremental. O Power BI executa esta consulta uma vez
--- por particao mensal; a funcao 'Executar consulta COI' do modelo troca as
--- duas linhas @PBI_Particao* abaixo por @RangeStart e @RangeEnd (parametros
--- RangeStart e RangeEnd, horario do Brasil, semiabertos). Fora do Power BI
--- ficam NULL e o periodo e exatamente a janela acima. Com particao, o periodo
--- e a intersecao da particao com a janela: particao fora da janela (mes
--- corrente, meses antes de @PBI_InicioMinimoBR) sai vazia. Os meses sao
--- inteiros nos dois lados, entao nenhum mes fica dividido entre particoes.
-DECLARE @PBI_ParticaoInicio datetime2(0) = NULL;
-DECLARE @PBI_ParticaoFim    datetime2(0) = NULL;
-DECLARE @JanelaInicioBR datetime2(0) = @DataInicio;   -- inicio da janela, sem particao
-IF @PBI_ParticaoInicio > @DataInicio SET @DataInicio = @PBI_ParticaoInicio;
-IF @PBI_ParticaoFim    < @DataFim SET @DataFim = @PBI_ParticaoFim;
-IF @DataFim < @DataInicio SET @DataInicio = @DataFim;   -- particao fora da janela: vazio, sem data alem de 2038 no epoch
-
 -- Identidade do COI. SEMPRE por UUID: nome de grupo muda, UUID nao.
 DECLARE @COI_Antigo varbinary(16) = 0xDA7095D797E3FE498A62B79CB7EAED15;  -- 'Contrato 7/2023 - COI'
 DECLARE @COI_Novo   varbinary(16) = 0x3C11B3A9EBCE5D498E2F7D7FF385F967;  -- 'COI'

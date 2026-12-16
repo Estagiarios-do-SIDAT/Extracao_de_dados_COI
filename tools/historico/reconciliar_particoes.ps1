@@ -1,3 +1,10 @@
+# =============================================================================
+# HISTORICO - NAO USAR. Ferramenta da atualizacao incremental (particoes
+# mensais com TMSL/XMLA no Power BI Desktop), removida em 15/12/2026: os paineis
+# voltaram a carga completa convencional para que o PBIX completo possa ser
+# baixado do Power BI Service. Mantida so como registro do que foi feito ate
+# 14/12/2026. Nunca execute TMSL/XMLA contra o Power BI Service.
+# =============================================================================
 <#
 .SYNOPSIS
     Reconciliacao de particoes da atualizacao incremental: compara, mes a mes, o
